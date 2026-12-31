@@ -30,6 +30,7 @@ function botoes() {
   $('#gNum').textContent = plu(estado.geracoes, 'geração', 'gerações'); $('#gMenos').disabled = estado.geracoes <= 3; $('#gMais').disabled = estado.geracoes >= MAXG; $('#gTodas').disabled = estado.geracoes >= MAXG;
   $('#bPistas').setAttribute('aria-checked', estado.pistas);
   $('#bIrmaos').hidden = estado.modo !== 'arvore'; $('#bIrmaos').setAttribute('aria-checked', estado.irmaos);
+  $('#bJuntar').hidden = !['arvore', 'leque'].includes(estado.modo) || ![...PES.keys()].some(q => ePonteiro(q) && !acimaDePonteiro(q)); $('#bJuntar').setAttribute('aria-checked', estado.juntar);
   $('#bVivos').setAttribute('aria-checked', estado.esconder); $('#bLegenda').setAttribute('aria-checked', $('#legenda').open);
   $$('[data-tema]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tema === estado.tema)); $$('[data-origem]').forEach(b => b.setAttribute('aria-pressed', b.dataset.origem === estado.origem));
   if (!RECORTE && $('#bInicio span').textContent !== tituloFam()) { $('#bInicio span').textContent = document.title = tituloFam(); ajustaTitulo(); }
@@ -184,6 +185,11 @@ $('#bIrmaos').addEventListener('click', () => {
   estado.irmaos = !estado.irmaos; estado.irmX.clear(); guarda.poe('irmaos', estado.irmaos ? 'sim' : 'nao'); botoes();
   const t = arvore.vista.tocado; arvore.desenha('muda', t ? estado.sel || 1 : null); if (!t) arvore.cabe();
   avisa(estado.irmaos ? 'Os irmãos estão à mostra.' : 'Os irmãos foram escondidos.');
+});
+$('#bJuntar').addEventListener('click', () => {
+  estado.juntar = !estado.juntar; guarda.poe('juntar', estado.juntar ? 'sim' : 'nao'); botoes(); if (estado.aba !== 'arvore') return;
+  const v = atual(), t = v.vista.tocado; v.desenha('muda', t && v === arvore ? estado.sel || 1 : null); if (!t) v.cabe();
+  avisa(estado.juntar ? 'Quem vem por dois ramos aparece uma vez só.' : 'Cada ramo mostra todos os seus antepassados.');
 });
 $('#bVivos').addEventListener('click', () => {
   estado.esconder = !estado.esconder; guarda.poe('esconder', estado.esconder ? 'sim' : 'nao'); refaz(); if (!estado.esconder) { avisa('Os nomes de quem está vivo voltaram.'); return; }
