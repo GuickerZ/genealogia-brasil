@@ -103,7 +103,7 @@ Antes de mandar o arquivo a alguém, confira o que o programa não sabe ver:
 O botão com três pontos abre o menu **Como mostrar**. O que você escolhe fica guardado no aparelho, menos **Pistas**, que volta ao começo quando a página abre de novo.
 
 - **Quem aparece**: a família inteira, só o lado do pai, só o lado da mãe ou a família de um meio-irmão. Veja [Família inteira ou um lado só](#família-inteira-ou-um-lado-só).
-- **Juntar repetidos**: só aparece quando há casamento entre parentes, na Árvore e no Leque. Começa desligado, e cada ramo mostra todos os seus antepassados. Ligado, o casal que vem por dois ramos é desenhado uma vez: na Árvore, a linha de cada filho desce dele; no Leque, o segundo lugar diz em que ramo o casal já está.
+- **Juntar repetidos**: só aparece quando há casamento entre parentes. Começa desligado, e cada ramo mostra todos os seus antepassados. Ligado, o casal que vem por dois ramos é desenhado uma vez: na Árvore, a linha de cada filho desce dele; no Leque, o segundo lugar diz em que ramo o casal já está; em Datas, Documentos, Resumo e na imagem salva, cada pessoa conta uma vez.
 - **Pistas**: mostra ou esconde quem ainda é só possibilidade.
 - **Irmãos**: na Árvore, põe os irmãos de cada antepassado.
 - **Esconder vivos**: tira da tela e das imagens o nome de quem está vivo.

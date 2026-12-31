@@ -264,7 +264,7 @@ function parentesco(pos) {
 /* O caminho até a pessoa 1 */
 const caminho = pos => { const r = []; for (; pos > 1; pos >>>= 1) r.push(pos); return r; };
 const passoDe = pos => { const p = PES.get(pos); return (p && p.passo) || {}; };
-const pendurados = pos => [...PES.keys()].filter(q => !ePista(q) && !acimaDePonteiro(q) && q > pos && (q >>> (ger(q) - ger(pos))) === pos).length;
+const pendurados = pos => new Set([...PES.keys()].filter(q => !ePista(q) && !acimaDePonteiro(q) && q > pos && (q >>> (ger(q) - ger(pos))) === pos).map(q => estado.juntar ? canonDe(q) : q)).size;
 
 /* Documentos de uma pessoa: os que a citam e os que os fatos dela citam */
 function docsDe(pos) {

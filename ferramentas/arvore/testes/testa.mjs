@@ -821,7 +821,11 @@ async function testaPrimos(b, marcado) {
     const e = ms => new Promise(f => setTimeout(f, ms)), ve = async () => { modo('arvore'); await e(500); const rep = $$('#svgArvore .cel:not(.vaga)').map(x => +x.dataset.pos).filter(ePonteiro).sort((x, y) => x - y).join(), tem = [8, 12].every(q => arvore.geo.has('p' + (q >> 1))), fios = [...arvore.juntas.principal].map(([q, o]) => [q, ...o].join()).join(' '); modo('leque'); await e(500); return [rep, tem, fios, [12, 13].filter(q => leque.C.has(q)).join()]; };
     const a = await ve(), escondido = $('#bJuntar').hidden; $('#bJuntar').click(); await e(900); const b = await ve(); $('#bJuntar').click(); await e(900); return { escondido, a, b, c: await ve() };
   });
-  ok(!j.escondido && JSON.stringify(j.a) === '["12,13",true,"","12,13"]', `antes de juntar: ${JSON.stringify(j)}`); ok(JSON.stringify(j.b) === '["",true,"4,6","12"]', `juntar repetidos: ${JSON.stringify(j.b)}`); ok(JSON.stringify(j.a) === JSON.stringify(j.c), `desligar não voltou ao que era: ${JSON.stringify(j.c)}`); await c.close();
+  ok(!j.escondido && JSON.stringify(j.a) === '["12,13",true,"","12,13"]', `antes de juntar: ${JSON.stringify(j)}`); ok(JSON.stringify(j.b) === '["",true,"4,6","12"]', `juntar repetidos: ${JSON.stringify(j.b)}`); ok(JSON.stringify(j.a) === JSON.stringify(j.c), `desligar não voltou ao que era: ${JSON.stringify(j.c)}`);
+  const fora = await p.evaluate(async () => { // fora da árvore, a opção também vale, e a página aberta se refaz
+    const e = ms => new Promise(r => setTimeout(r, ms)), ve = () => $('#aba-resumo').textContent; aba('resumo'); await e(400); const a = ve(); $('#bJuntar').click(); await e(400); const b = ve(); $('#bJuntar').click(); await e(400); return { a: /repete/.test(a), b: /repete/.test(b), volta: a === ve() };
+  });
+  ok(fora.a && !fora.b && fora.volta, `juntar repetidos no Resumo: ${JSON.stringify(fora)}`); await c.close();
 }
 
 /* O "primo" escrito em irmaos: com os vivos escondidos, o rel não mostra o nome nem o ano de ninguém vivo, em vista nenhuma. E num lado só ele não vira filho */
