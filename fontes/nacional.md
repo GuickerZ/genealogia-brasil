@@ -60,6 +60,8 @@ Serve para achar o dia da morte de quem morreu há pouco tempo e pedir a segunda
 3. Busque só o sobrenome da família, com o primeiro nome da mãe. Podem aparecer os irmãos.
 4. Confira a data com outro papel.
 
+**Não achou pelo nome dele? Busque o pai como se fosse o falecido, com a mãe no campo do cônjuge** (o [caminho 154](../metodos/01-caminhos.md), preso a esta coleção): `familysearch.org/pt/search/record/results?q.givenName=PAI&q.surname=SOBRENOME&q.spouseGivenName=MÃE&f.collectionId=5000754`. Vêm linhas "Father", com "Filhos: Fulano". Depois troque: a mãe como principal e o pai como cônjuge. Acha o óbito que a busca pelo próprio nome não mostrou, e às vezes um filho que a família não tinha contado. Exemplo inventado: "Joaquim Jatobá" dá zero ali; "Bento Jatobá", cônjuge "Rita", mostra "Father, filhos: Joaquim", e a ficha dele traz cartório, livro, folha e termo. Testado em 31/12/2026: vieram óbitos que a busca pelo nome próprio não tinha mostrado, e um filho que faltava na lista da família; com casais mais antigos, a primeira página não trouxe ninguém. Engana porque mistura casais de mesmo nome: confira o nome inteiro dos dois e o nascimento. É resumo sem imagem, então peça a certidão com o livro e a folha.
+
 **Exemplo inventado:** sobrenome "Jatobá", mãe "Benta". Aparecem três irmãos, cada um com o seu cartório.
 
 **Quando engana:** não tem imagem, o pai quase nunca aparece e o nome da mãe vem com erro. Às vezes falta o dia da morte, ou o sexo vem trocado. Muita gente não está nela. A ficha pode citar gente viva: use só para quem já morreu. Testado em 30/12/2026, com cinco pessoas: uma data bateu com outro papel oficial, e outra ficou dois dias antes.
